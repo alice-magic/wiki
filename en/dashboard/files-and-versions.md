@@ -39,6 +39,37 @@ A version freezes the current file list, with a version string (`1.2.0`) and a c
 
 The launcher shows the active version and the changelog on the instance page, with a version history.
 
+## Mod delivery
+
+The **Versions** tab has a **Mod delivery** list where you pick a mode for each mod JAR under `mods/`:
+
+| Mode | What players get | Slot |
+|---|---|---|
+| Normal | The mod is downloaded into the instance's `mods` folder as usual | No |
+| Managed | The launcher stores and loads the mod outside the instance's `mods` folder | 1 |
+| Protected | Managed, plus a split download that is checked and reassembled before launch | 1 |
+
+Managed and Protected share a limit of **10 mods** per instance; Normal has no limit.
+
+- **Protected** works only for JARs uploaded to the instance's own storage. Mods linked from Modrinth or another external download can be Normal or Managed.
+- **Protected** needs one of these loaders (set under **Runtime**): Forge for Minecraft 1.20.1-1.20.2 (build 47 or later), NeoForge 20.2+, 21.x or 26.x, or Fabric Loader 0.16 or later. On another loader, save or publish is refused with a message; choose Managed instead.
+- **Protected on Fabric** needs the latest Neko Launcher. Players on an older launcher are asked to update before they can play.
+- **Check pack access before launch** makes the launcher confirm the player may use this instance before it starts the game.
+- Choices are frozen into each published version. **Save as instance defaults** reuses them when you prepare the next version.
+
+Protected makes a pack harder to copy; it cannot stop a player from extracting files on their own machine.
+
+## Compatibility check
+
+The top of the **Versions** tab checks the draft before you publish:
+
+- **Java and loader**: a Java version too old for the Minecraft version, Java newer than 8 for old Forge, or a NeoForge build that does not match the Minecraft version.
+- **Mods**: each JAR under `mods/` is looked up on [Modrinth](https://modrinth.com) by its hash. The check reports a required dependency that is missing, a mod made for another loader, two mods marked incompatible, a dependency pinned to a different version, and mods that do not list your Minecraft version.
+
+Problems are grouped by cause, most serious first, with the affected mods listed under each. A file Modrinth does not know (a CurseForge download or a custom build) is not checked itself, but its file name still counts when another mod needs it, so `fabric-api-….jar` satisfies a Fabric API dependency.
+
+The check only warns. Publishing stays available, so test in game when a warning looks wrong.
+
 ## How syncing works on the player's machine
 
 ```mermaid
