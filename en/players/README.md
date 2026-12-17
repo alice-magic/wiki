@@ -10,6 +10,18 @@ Download the installer for your system from [neko-launcher.com](https://neko-lau
 
 On first start you are asked to accept the Terms of Service and Privacy Policy.
 
+### Linux
+
+The launcher needs a 64-bit desktop with WebKitGTK 4.1 (`libwebkit2gtk-4.1-0`), which Ubuntu 22.04+, Debian 12+, Fedora 39+ and current Arch include. The `.deb` and `.rpm` packages install it for you; Arch users can add the pacman repository shown on the download page. There is no ARM64 Linux build yet.
+
+If the window opens blank (seen with some non-NVIDIA graphics drivers and in virtual machines), start the launcher with:
+
+```bash
+WEBKIT_DISABLE_DMABUF_RENDERER=1 neko-launcher
+```
+
+Launcher versions after 2.3.20 do this automatically.
+
 ## Sign in
 
 Click **Sign in** and choose a Microsoft account that owns Minecraft: Java Edition. The launcher opens your browser for the Microsoft sign-in and never sees your password.
